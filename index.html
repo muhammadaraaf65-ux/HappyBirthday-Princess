@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday My Princess 💙</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#061727;color:#fff;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 2.5s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.45)}}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 25%,#1e6d98,#071b31 68%);transition:opacity 1s,visibility 1s}.hide{opacity:0!important;visibility:hidden!important;pointer-events:none}
+.intro{padding:25px}.ey{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#b8ecff}.intro h1{font:600 clamp(48px,11vw,100px)/.92 'Playfair Display';margin:18px 0}.intro p{color:#c3ddea;line-height:1.7}
+.gift{font-size:92px;margin:28px 0;cursor:pointer;filter:drop-shadow(0 0 28px #80dbff);animation:gift 1.6s infinite}@keyframes gift{50%{transform:translateY(-12px) rotate(3deg) scale(1.04)}}
+button{border:1px solid #ffffff35;background:#ffffff10;color:#fff;border-radius:999px;padding:13px 25px;cursor:pointer;backdrop-filter:blur(8px)}#musicBtn{position:fixed;right:18px;top:18px;z-index:110;width:48px;height:48px;padding:0}
+section{min-height:100vh;display:grid;place-items:center;padding:80px 20px;position:relative;z-index:1}.container{width:min(950px,100%);text-align:center}.k{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#9ee7ff}
+h2{font:600 clamp(42px,8vw,84px)/1.02 'Playfair Display';margin:16px 0 22px}.hero{background:radial-gradient(circle at 50% 10%,#1a668e,#071b31 70%)}.hero p{max-width:720px;margin:auto;color:#c6dce8;line-height:1.9}.scroll{margin-top:40px;color:#8fe1ff;letter-spacing:3px;font-size:11px}
+.message{background:radial-gradient(circle at 50% 15%,#1a5272,#071b31 65%)}
+.letter{max-width:850px;margin:30px auto 0;padding:42px;text-align:left;border-radius:30px;background:#ffffff0b;border:1px solid #ffffff20;box-shadow:0 30px 90px #0005;backdrop-filter:blur(14px);min-height:260px}
+#typed{white-space:pre-wrap;color:#d8ebf4;font-size:15px;line-height:2}.cursor{display:inline-block;width:8px;height:1.1em;background:#8fe1ff;margin-left:3px;vertical-align:-2px;animation:blink .8s infinite}@keyframes blink{50%{opacity:0}}
+.sig{text-align:right;color:#8fe1ff;margin-top:28px;line-height:1.7;opacity:0;transition:opacity .8s}.sig.show{opacity:1}
+.final{background:radial-gradient(circle at 50% 30%,#145579,#061526 65%)}.final h2{font-size:clamp(54px,12vw,115px)}.final p{color:#bed9e7}.heart{position:fixed;bottom:-35px;z-index:90;pointer-events:none;animation:rise 5.5s linear forwards}@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.modal{position:fixed;inset:0;background:#020b14aa;backdrop-filter:blur(8px);z-index:120;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.4s}.modal.show{opacity:1;visibility:visible}.modal-card{width:min(430px,90%);padding:40px 28px;text-align:center;border-radius:28px;background:linear-gradient(145deg,#164e70,#09253d);border:1px solid #ffffff25;box-shadow:0 30px 100px #0009;transform:scale(.85);transition:.4s}.modal.show .modal-card{transform:scale(1)}.modal-card h3{font:600 38px 'Playfair Display';margin-bottom:12px}.modal-card p{color:#cce4ef;line-height:1.7}
+footer{padding:24px;text-align:center;color:#6e92a7;font-size:11px}
+@media(max-width:600px){.letter{padding:25px}#typed{font-size:14px;line-height:1.9}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="intro"><div class="intro"><div class="ey">A little surprise for you</div><h1>For My<br>Princess 💙</h1><div class="gift" onclick="enter()">🎁</div><p>Tap the gift to open your birthday surprise</p><button onclick="enter()">Open the Surprise ✦</button></div></div>
+<button id="musicBtn" onclick="toggleMusic()">🔇</button>
+<audio id="music" loop preload="auto"><source src="assets/musik.mp3" type="audio/mpeg"></audio>
+
+<section class="hero"><div class="container"><div class="k">Today is your special day</div><h2>Happy Birthday My Princess 💙</h2><p>Today is about celebrating you, your kindness, your beautiful heart, and every little thing that makes you special.</p><div class="scroll">SCROLL TO DISCOVER ↓</div></div></section>
+
+<section class="message" id="message"><div class="container"><div class="k">A message from me to you</div><h2>Happy Birthday 🥳</h2><div class="letter"><div id="typed"></div><span class="cursor"></span><div class="sig" id="signature">With love & friendship, 💙<br>Your Best Friend</div></div></div></section>
+
+<section class="final"><div class="container"><div class="k">One last thing...</div><h2>MAKE A<br>WISH ✨</h2><p>Semoga satu per satu harapanmu menemukan jalannya.</p><button onclick="celebrate()">Make a wish 💫</button></div></section>
+<footer>Made with 💙 specially for your birthday</footer>
+<div class="modal" id="modal"><div class="modal-card"><div style="font-size:55px;margin-bottom:12px">✨💙✨</div><h3>Your wish is on its way.</h3><p>Semoga semua harapan baikmu menemukan jalannya. Happy Birthday, My Princess! 🥳💙</p><button style="margin-top:22px" onclick="closeModal()">Thank you 💕</button></div></div>
+
+<script>
+const stars=document.getElementById('stars');for(let i=0;i<170;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.opacity=.2+Math.random()*.8;s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+const music=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
+function enter(){document.getElementById('intro').classList.add('hide');music.play().then(()=>musicBtn.textContent='🔊').catch(()=>{});for(let i=0;i<18;i++)setTimeout(spawnHeart,i*80);setTimeout(startTyping,900)}
+function toggleMusic(){if(music.paused){music.play();musicBtn.textContent='🔊'}else{music.pause();musicBtn.textContent='🔇'}}
+const message=`HAPPY BIRTHDAY TO YOU 🥳🎉\n\nhappy birthday my best friend, my princess, today is your special day because today you were born into the world. makasihh sudahh selaluu jadii sahabatt yangg baikk, dann selaluu hadirr dalamm sukaa dukaa akuu, makasihh semuaa nasihatt, dukungann, perhatiann, samaa kesabarann kamuu selamaa inii 🫶🏻 your presence makes many things feel lighter and more beautiful 🩵, makasihh sudahh menjadii pendengarr yangg baikk saatt akuu berceritaa, semogaa kitaa rayakann lebihh banyakk ulangg tahunn bersamaa samaa sepertii yangg kamuu ucapkann jugaa 🫰🏻 semogaa impiann dann harapann kamuu dii tahunn inii bisaa terwujudd satuu persatuu dann diberikann kesehatann, kebahagiaann, dann keberaniann untukk gapaii citaa citaa muu 😘 jangann  pernahh ragukann dirii muu sendirii karenaa kamuu ituu orangg nyaa kuatt dann baikk hatii. tetapp jadii dirii kamuu sendirii yangg selaluu bawaa kebaikann dann kebahagiaann untukk orangg orangg dii sekitarr kamuu 🤗 semogaa tahunn menjadii salahh satuu tahunn terbaikk dalamm hidupp kamuu, penuhh dengann kesempatann baruu, pengalamann yangg indahh, dann kenangann yangg selaluu bikinn senyumm 🥰 once again, happy birthday, my best friend. thank you for being such an important part of my life. i hope our friendship will continue and grow stronger for years to come 💕💕`;
+let typingStarted=false;function startTyping(){if(typingStarted)return;typingStarted=true;const el=document.getElementById('typed');let i=0;const speed=22;function type(){if(i<message.length){el.textContent+=message.charAt(i++);setTimeout(type,speed)}else{document.getElementById('signature').classList.add('show')}}type()}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)startTyping()}),{threshold:.25});observer.observe(document.getElementById('message'));
+function spawnHeart(){const h=document.createElement('div');h.className='heart';h.textContent=['💙','💐','✨','💕','🫶🏻','⭐'][Math.floor(Math.random()*6)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(4+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}
+function celebrate(){for(let i=0;i<60;i++)setTimeout(spawnHeart,i*45);document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+</script>
+</body></html>
